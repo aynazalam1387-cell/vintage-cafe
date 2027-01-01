@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f1e7">
+<title>VINTAGE | Coffee & Slow Moments</title>
+<style>
+@font-face{font-family:Kamran;src:url("assets/fonts/IRKamran.ttf") format("truetype");font-display:swap}
+:root{--cream:#f4f1e7;--paper:#fffdf8;--green:#536b50;--deep:#293d31;--ink:#30382f;--muted:#858b7e;--line:#e5e4d9;--gold:#b79a68}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--cream);color:var(--ink);font-family:Kamran,Tahoma,sans-serif}button,input,textarea,select{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1220px,calc(100% - 42px));margin:auto}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:27px Georgia,serif;letter-spacing:5px;color:var(--deep);direction:ltr;white-space:nowrap}.brand small{display:block;font:9px Tahoma,sans-serif;letter-spacing:3px;text-align:center;color:var(--muted);margin-top:5px}.nav{display:flex;align-items:center;gap:30px;font-size:13px;color:#626b5d}.nav a{transition:.2s}.nav a:hover{color:var(--green)}.nav-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid #d7ddcf;background:var(--paper);color:var(--deep);border-radius:30px;padding:10px 17px;cursor:pointer;font-size:12px}.pill.dark{background:var(--green);border-color:var(--green);color:#fff}.cart-count{display:inline-grid;place-items:center;background:#e8eee3;color:var(--deep);border-radius:50%;width:21px;height:21px;font:11px Tahoma;margin-right:5px}
+.hero{position:relative;min-height:650px;border-radius:5px;overflow:hidden;background:#536b50 url("assets/images/vintage-hero.png") center 52%/cover no-repeat;display:flex;align-items:center;padding:60px 7%;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,32,24,.66),rgba(20,32,24,.28) 58%,rgba(20,32,24,.12));z-index:-1}.hero-copy{color:#fffdf5;max-width:570px}.eyebrow{font:10px Tahoma,sans-serif;letter-spacing:4px;direction:ltr;color:#e4e6d9}.hero h1{font:clamp(64px,10vw,118px)/.95 Georgia,serif;letter-spacing:7px;direction:ltr;margin:26px 0 20px}.hero-rule{width:78px;height:1px;background:#d8c9a5;margin:24px 0}.hero-copy p{font-size:18px;line-height:2.1;max-width:460px;margin:0}.hero-buttons{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:30px}.hero-buttons a{padding:13px 24px;border:1px solid rgba(255,255,255,.8);font-size:12px;border-radius:2px;transition:.2s}.hero-buttons a:first-child{background:#f8f5e9;color:var(--deep);border-color:#f8f5e9}.hero-buttons a:hover{transform:translateY(-2px)}
+.hero-menu{position:absolute;left:7%;bottom:48px;width:245px;background:rgba(255,253,247,.95);color:var(--deep);padding:22px 23px 20px;box-shadow:0 18px 45px #14201755;transform:rotate(-2deg);backdrop-filter:blur(8px)}.hero-menu:before{content:"";display:block;width:34px;height:1px;background:var(--gold);margin-bottom:13px}.hero-menu .mini-en{font:9px Tahoma;letter-spacing:2px;color:var(--muted);direction:ltr;text-align:left}.hero-menu h3{font:22px Georgia,serif;margin:8px 0 13px;direction:ltr}.mini-item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}.mini-item:last-child{border:0}.mini-item b{font:11px Tahoma;color:var(--green);white-space:nowrap}.hero-menu small{display:block;color:var(--muted);font-size:10px;margin-top:13px}
+.section{padding:105px 0}.section-head{text-align:center;margin-bottom:42px}.section-head .kicker{font:10px Tahoma;letter-spacing:3px;color:var(--gold);direction:ltr}.section-head h2{font:normal clamp(30px,4vw,43px) Georgia,serif;color:var(--deep);direction:ltr;margin:12px 0}.section-head p{font-size:14px;color:var(--muted);margin:0}.story{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.story-photo{min-height:440px;background:url("assets/images/vintage-hero.png") center/cover;border-radius:3px;position:relative}.story-photo:after{content:"VINTAGE · EST. WITH CARE";position:absolute;bottom:20px;left:20px;color:white;font:10px Tahoma;letter-spacing:2px}.story-copy{max-width:480px}.story-copy .kicker{font:10px Tahoma;letter-spacing:3px;color:var(--gold);direction:ltr}.story-copy h2{font-size:37px;line-height:1.6;color:var(--deep);margin:17px 0}.story-copy p{font-size:15px;line-height:2.4;color:#72796e}.story-link{display:inline-block;margin-top:15px;color:var(--green);border-bottom:1px solid #aebba6;padding-bottom:7px;font-size:13px}
+.featured{background:#eaece2;padding:95px 0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.feature-card{background:var(--paper);padding:13px 13px 22px;text-align:center}.feature-card img{width:100%;height:240px;object-fit:cover;display:block;background:#f0f0e9}.feature-card h3{font-size:20px;color:var(--deep);margin:17px 0 4px}.feature-card p{font-size:12px;color:var(--muted);margin:0}.feature-card .line{width:30px;height:1px;background:var(--gold);margin:14px auto}
+.quote{padding:100px 20px;text-align:center}.quote-mark{font:54px Georgia;color:#c5b58f;line-height:.7}.quote blockquote{font-size:clamp(22px,3.5vw,34px);line-height:2;color:var(--deep);max-width:760px;margin:18px auto}.quote span{font:10px Tahoma;letter-spacing:3px;color:var(--muted);direction:ltr}
+.menu-section{padding:100px 0 110px;background:var(--paper)}.menu-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:30px auto 20px}.category-list{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px}.filter-label{position:relative;display:flex;align-items:center;gap:9px;border:1px solid #dce1d5;border-radius:28px;padding:7px 14px;color:var(--green);font-size:12px;background:#fff}.filter-label select{font-family:Kamran,Tahoma,sans-serif;appearance:none;border:0;background:transparent;color:var(--deep);padding:3px 5px;outline:none;cursor:pointer;min-width:120px}.filter-label span{position:absolute;left:13px;pointer-events:none;color:var(--gold)}.category{background:transparent;border:1px solid #dce1d5;color:var(--green);border-radius:30px;padding:9px 16px;font-size:12px;cursor:pointer}.category.active,.category:hover{background:var(--green);color:white}.search-row{text-align:center;margin:20px 0}.search{width:min(380px,100%);border:1px solid var(--line);border-radius:30px;background:#fff;padding:12px 18px;outline:none;font-size:13px}.menu-count{text-align:center;color:var(--muted);font-size:12px;margin:15px 0 25px}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{background:#fff;border:1px solid #ecebe3;padding:12px;transition:.25s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 28px #293d310d}.product img{width:100%;height:175px;object-fit:cover;background:#f3f2eb;display:block}.product-info{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:13px 2px 8px}.product-name{font-size:14px;color:var(--deep);font-weight:bold}.product-category{font-size:10px;color:var(--muted)}.product-desc{font-size:11px;line-height:1.8;color:#7c8277;margin:6px 2px 0;min-height:38px}.product-topline{display:flex;justify-content:space-between;align-items:center}.favorite-btn{border:0;background:transparent;color:#a88d61;font-size:21px;cursor:pointer;padding:0 3px}.favorite-btn.active{color:#b87954}.recommend{font-size:9px;color:#8b7046;border:1px solid #d9c7a4;border-radius:20px;padding:2px 7px;margin-right:5px}.product-price{font-size:13px;color:var(--green);white-space:nowrap;font-weight:bold}.product-price small{font-size:9px;color:var(--muted);font-weight:normal}.product-actions{display:flex;align-items:center;justify-content:flex-end;padding:8px 2px 0}.add-cart,.qty button{border:0;background:var(--green);color:white;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:21px}.qty{display:flex;align-items:center;gap:9px;background:#edf1e8;padding:4px 7px;border-radius:25px}.qty button{width:27px;height:27px;font-size:18px}.qty span{font:12px Tahoma;min-width:15px;text-align:center}.empty{display:none;text-align:center;padding:35px;color:var(--muted)}
+.visit{background:var(--deep);color:#fffdf5;padding:85px 0;text-align:center}.visit .kicker{font:10px Tahoma;letter-spacing:3px;color:#c4b58f}.visit h2{font-size:36px;font-weight:normal;margin:17px 0}.visit p{font-size:14px;line-height:2.2;color:#d3d8cd}.visit a{display:inline-block;margin-top:20px;border:1px solid #d7d8ca;padding:12px 25px;font-size:12px}.footer{padding:45px 0;text-align:center}.footer .brand{font-size:22px}.footer p{font:9px Tahoma;letter-spacing:3px;color:var(--muted);direction:ltr;margin-top:12px}
+.overlay{position:fixed;inset:0;background:#1d2a2080;z-index:30;opacity:0;visibility:hidden;transition:.25s}.overlay.open{opacity:1;visibility:visible}.drawer{position:fixed;z-index:31;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--paper);padding:22px;display:flex;flex-direction:column;transform:translateX(105%);transition:.28s}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}.drawer-head h3{margin:0;color:var(--deep)}.close{border:0;background:#edf1e8;color:var(--green);border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}.cart-items{overflow:auto;flex:1}.cart-row{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.cart-row img{width:58px;height:58px;object-fit:cover}.cart-row b{font-size:12px;color:var(--deep)}.cart-row small{display:block;color:var(--muted);font-size:10px}.cart-row .qty{justify-content:flex-start;margin-top:7px;width:max-content}.line-total{font-size:11px;color:var(--green);white-space:nowrap}.cart-bottom{border-top:1px solid var(--line);padding-top:14px}.total{display:flex;justify-content:space-between;color:var(--deep);font-weight:bold;margin-bottom:12px}.checkout{width:100%;background:var(--green);color:white;border:0;border-radius:25px;padding:13px;cursor:pointer}.empty-cart{text-align:center;color:var(--muted);padding:45px 10px;line-height:2}
+.modal{position:fixed;inset:0;background:#17251d99;display:none;place-items:center;z-index:40;padding:15px}.modal.show{display:grid}.modal-box{background:var(--paper);width:min(440px,100%);padding:24px;border-radius:4px}.modal-box h3{margin-top:0;color:var(--deep)}.modal-box label{display:block;font-size:12px;margin:10px 0}.modal-box input,.modal-box textarea{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);background:white;border-radius:6px}.modal-box textarea{min-height:70px}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1}
+@media(max-width:900px){.nav{gap:16px}.hero{min-height:590px}.hero-menu{left:4%;width:215px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.story{gap:5%}.story-photo{min-height:390px}}
+@media(max-width:650px){.wrap{width:calc(100% - 28px)}.topbar{height:auto;min-height:75px;flex-wrap:wrap;padding:13px 0}.brand{font-size:23px}.nav{order:3;width:100%;justify-content:center;gap:22px;padding:7px 0 3px;font-size:12px}.nav-actions{margin-right:auto}.pill{padding:8px 11px;font-size:10px}.hero{min-height:680px;align-items:flex-start;padding:70px 24px 260px;border-radius:3px;background-position:58% center}.hero:before{background:linear-gradient(180deg,rgba(20,32,24,.55),rgba(20,32,24,.2) 48%,rgba(20,32,24,.65))}.hero h1{font-size:70px}.hero-copy p{font-size:15px}.hero-menu{left:50%;bottom:25px;transform:translateX(-50%) rotate(-1deg);width:235px}.section{padding:70px 0}.story{grid-template-columns:1fr;gap:30px}.story-photo{min-height:300px;order:2}.story-copy h2{font-size:30px}.featured,.menu-section{padding:70px 0}.feature-grid{grid-template-columns:1fr;gap:14px}.feature-card img{height:220px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:8px}.product img{height:clamp(110px,34vw,155px)}.product-name{font-size:12px}.product-price{font-size:11px}.category{padding:8px 11px;font-size:11px}.quote{padding:70px 18px}.visit h2{font-size:29px}.drawer{top:auto;bottom:0;right:0;width:100%;height:min(84dvh,700px);border-radius:18px 18px 0 0;transform:translateY(105%)}.drawer.open{transform:translateY(0)}}
+
+/* VINTAGE responsive refinements — preserve the existing visual identity */
+@media(max-width:650px){
+  .topbar{min-height:0;height:auto;padding:9px 0;gap:8px;align-items:center}
+  .brand{font-size:20px;letter-spacing:4px;line-height:1.05}
+  .brand small{font-size:7px;letter-spacing:2px;margin-top:3px}
+  .nav{order:3;width:100%;padding:3px 0 1px;gap:clamp(14px,5vw,25px);font-size:11px}
+  .nav-actions{gap:6px}
+  .pill{padding:6px 9px;font-size:10px}
+  .hero{min-height:440px;padding:38px 20px 150px;background-position:58% center}
+  .hero h1{font-size:clamp(48px,14vw,66px);letter-spacing:4px;margin:14px 0 12px}
+  .hero-copy p{font-size:13px;line-height:1.9}
+  .eyebrow{font-size:8px;letter-spacing:2px}
+  .hero-rule{margin:14px 0;width:54px}
+  .hero-buttons{margin-top:16px;gap:8px}
+  .hero-buttons a{padding:9px 13px;font-size:10px}
+  .hero-menu{left:50%;bottom:13px;transform:translateX(-50%) rotate(-1deg);width:min(205px,72vw);padding:11px 14px 10px}
+  .hero-menu:before{margin-bottom:7px}
+  .hero-menu h3{font-size:17px;margin:5px 0 7px}
+  .mini-item{padding:4px 0;font-size:10px}
+  .hero-menu small{font-size:8px;margin-top:6px}
+  .section{padding:48px 0}
+  .section-head{margin-bottom:24px}
+  .featured{padding:42px 0}
+  .feature-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .feature-card{min-width:0;padding:6px 5px 9px}
+  .feature-card img{height:clamp(82px,25vw,120px);object-fit:cover}
+  .feature-card h3{font-size:12px;line-height:1.5;margin:7px 0 2px}
+  .feature-card p{font-size:9px;line-height:1.5}
+  .feature-card .line{margin:6px auto;width:20px}
+  .quote{padding:48px 15px}
+  .menu-section{padding:48px 0 55px}
+  .menu-controls{gap:7px;margin:18px auto 12px}
+  .category-list{gap:6px}
+  .category{padding:6px 10px;font-size:10px}
+  .filter-label{padding:5px 10px;font-size:10px}
+  .filter-label select{min-width:90px;font-size:10px}
+  .search-row{margin:12px 0}
+  .search{max-width:100%;padding:9px 13px;font-size:12px}
+  .menu-count{margin:10px 0 15px;font-size:10px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .product{min-width:0;padding:7px}
+  .product img{height:clamp(105px,32vw,145px)}
+  .product-info{gap:5px;padding:8px 1px 5px}
+  .product-name{font-size:12px;line-height:1.5}
+  .product-category{font-size:9px}
+  .product-desc{font-size:9px;line-height:1.6;min-height:0;margin:4px 1px 0}
+  .product-price{font-size:11px}
+  .product-price small{font-size:8px}
+  .favorite-btn{font-size:17px}
+  .recommend{font-size:8px}
+  .product-actions{padding:5px 1px 0}
+  .add-cart{width:29px;height:29px;font-size:18px}
+  .qty{gap:6px;padding:3px 5px}
+  .qty button{width:24px;height:24px;font-size:16px}
+  .visit{padding:48px 14px}
+  .visit h2{font-size:27px}
+  .footer{padding:30px 0}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 20px)}
+  .feature-grid{gap:5px}
+  .feature-card img{height:78px}
+  .products{gap:7px}
+  .product{padding:6px}
+}
+
+
+
+/* VINTAGE refinement 2 — slim hero menu, story image and directions */
+.hero-menu{
+  left:50%;bottom:18px;transform:translateX(-50%);
+  width:min(88%,760px);padding:7px 16px;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:4px 22px;background:rgba(25,43,32,.20);
+  color:#fffdf5;box-shadow:none;backdrop-filter:none;
+  border-top:1px solid rgba(255,253,247,.38);
+  border-bottom:1px solid rgba(255,253,247,.25);
+}
+.hero-menu:before,.hero-menu .mini-en,.hero-menu h3,.hero-menu small,#heroMenuPhoto{display:none!important}
+.hero-menu .mini-item{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:7px;padding:3px 0;margin:0;border:0;
+  color:#fffdf5;font-size:13px;white-space:nowrap;
+}
+.hero-menu .mini-item b{color:#e5d7b8;font-size:11px}
+.story-photo{min-height:320px}
+.visit{padding:48px 0}
+.visit h2{font-size:30px;margin:10px 0}
+.visit p{font-size:13px;line-height:1.9}
+.visit a{margin-top:12px;padding:8px 18px;font-size:11px}
+@media(max-width:650px){
+  .hero{min-height:405px;padding-bottom:105px}
+  .hero-menu{
+    bottom:10px;width:calc(100% - 24px);padding:6px 8px;
+    gap:3px 13px;
+  }
+  .hero-menu .mini-item{font-size:11px;gap:5px}
+  .hero-menu .mini-item b{font-size:10px}
+  .story{gap:18px}
+  .story-photo{min-height:190px;height:190px}
+  .story-photo:after{bottom:10px;left:10px;font-size:8px}
+  .story-copy h2{font-size:25px;line-height:1.55;margin:10px 0}
+  .story-copy p{font-size:12px;line-height:2}
+  .visit{padding:30px 0}
+  .visit h2{font-size:23px;margin:7px 0}
+  .visit p{font-size:11px;line-height:1.8}
+  .visit a{margin-top:8px;padding:7px 14px;font-size:10px}
+}
+@media(max-width:360px){
+  .hero-menu{gap:2px 9px}
+  .hero-menu .mini-item{font-size:10px}
+}
+
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="brand" href="#">VINTAGE<small>COFFEE · SLOW MOMENTS</small></a>
+  <nav class="nav"><a href="#story">داستان ما</a><a href="#menu">منوی کافه</a><a href="#visit">ما را پیدا کن</a></nav>
+  <div class="nav-actions"><button class="pill" id="adminOpen">مدیریت</button><button class="pill dark" id="cartTrigger">سبد خرید <span class="cart-count" id="cartBadge">۰</span></button></div>
+</header>
+
+<main>
+<section class="wrap hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow">A PLACE TO SLOW DOWN</div>
+    <h1>VINTAGE</h1><div class="hero-rule"></div>
+    <p id="heroMessage">قهوه‌ای خوب، فضایی آرام و لحظه‌هایی که ارزش کمی بیشتر ماندن را دارند.</p>
+    <div class="hero-buttons"><a href="#menu">مشاهده منو</a><a href="#story">با وینتیج آشنا شوید</a></div>
+  </div>
+  <aside class="hero-menu" aria-label="گزیده منوی وینتیج">
+    <div class="mini-en">A TASTE OF VINTAGE</div><h3 id="menuCardTitle">OUR MENU</h3><img id="heroMenuPhoto" alt="تصویر منوی وینتیج" style="display:none;width:100%;max-height:115px;object-fit:cover;margin:0 0 8px">
+    <div class="mini-item"><span>اسپرسو</span><b>۸۰</b></div>
+    <div class="mini-item"><span>کاپوچینو</span><b>۱۹۸</b></div>
+    <div class="mini-item"><span>هات فندق</span><b>۲۸۰</b></div>
+    <div class="mini-item"><span>جینجر</span><b>۹۰</b></div>
+    <small>قیمت‌ها به هزار تومان هستند.</small>
+  </aside>
+</section>
+
+<section class="section wrap" id="story">
+  <div class="story">
+    <div class="story-copy"><div class="kicker">EST. WITH CARE · VINTAGE CAFE</div>
+      <h2>گاهی بهترین لحظه‌ها،<br>در ساده‌ترین فنجان‌ها هستند.</h2>
+      <p id="storyMessage">وینتیج جایی برای مکث کردن است؛ برای عطر قهوه تازه، گفت‌وگوهای بی‌عجله و لذت بردن از جزئیات کوچک روزمره. جایی که می‌توانی چند دقیقه از شلوغی روز فاصله بگیری و لحظه‌ای را فقط برای خودت نگه داری.</p>
+      <a class="story-link" href="#menu">A LITTLE PAUSE IN YOUR DAY　↗</a>
+    </div>
+    <div class="story-photo" role="img" aria-label="فضای کافه وینتیج"></div>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="wrap">
+    <div class="section-head"><div class="kicker">A TASTE OF VINTAGE</div><h2>انتخاب‌های وینتیج</h2><p>چند انتخاب دوست‌داشتنی برای حال خوب امروز</p></div>
+    <div class="feature-grid">
+      <article class="feature-card"><img src="assets/products/espresso-single.jpg" alt="اسپرسو"><h3>اسپرسو</h3><p>قوی، متعادل و خوش‌عطر</p><div class="line"></div></article>
+      <article class="feature-card"><img src="assets/products/cappuccino.jpg" alt="کاپوچینو"><h3>کاپوچینو</h3><p>قهوه و فوم شیر لطیف</p><div class="line"></div></article>
+      <article class="feature-card"><img src="assets/products/ginger-drink.webp" alt="نوشیدنی جینجر"><h3>نوشیدنی ویژه</h3><p>خنک و دلنشین</p><div class="line"></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="quote"><div class="quote-mark">“</div><blockquote>زندگی با عجله زیباتر نمی‌شود؛<br>گاهی باید نشست و قهوه را مزه کرد.</blockquote><span>TAKE YOUR TIME · VINTAGE</span></section>
+
+<section class="menu-section" id="menu">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">COFFEE · PEOPLE · MOMENTS</div><h2>منوی وینتیج</h2><p>انتخابی از طعم‌های دوست‌داشتنی VINTAGE</p></div>
+  <div class="menu-controls" id="categories">
+   <div class="category-list" id="categoryButtons" aria-label="دسته‌بندی منو">
+    <button class="category active" data-filter="all">همه</button>
+    <button class="category" data-filter="شیک‌ها">شیک‌ها</button>
+    <button class="category" data-filter="نوشیدنی‌های گرم">نوشیدنی‌های گرم</button>
+    <button class="category" data-filter="چایی">چایی</button>
+    <button class="category" data-filter="نوشیدنی‌های سرد">نوشیدنی‌های سرد</button>
+    <button class="category" data-filter="قهوه‌های گرم">قهوه‌های گرم</button>
+    <button class="category" data-filter="کیک و شیرینی">کیک و شیرینی</button>
+    <button class="category" data-filter="اسنک‌ها">اسنک‌ها</button>
+   </div>
+   <label class="filter-label">مناسب برای <span>⌄</span><select id="moodSelect" aria-label="انتخاب حال و هوا"><option value="all">همه موقعیت‌ها</option><option value="focus">برای تمرکز</option><option value="gathering">برای دورهمی</option><option value="calm">برای عصر آرام</option><option value="caffeinefree">بدون قهوه و کم‌کافئین</option><option value="snack">کنار یک میان‌وعده</option></select></label>
+   <button class="category" id="favoritesOnly">♡ علاقه‌مندی‌ها</button>
+  </div>
+  <p class="menu-count" style="margin:8px 0 12px">در گروه بدون قهوه و کم‌کافئین، دمنوش و شیرعسل بدون کافئین‌اند؛ چای سیاه، ماسالا و کرک همچنان مقداری کافئین دارند.</p>
+  <div class="search-row"><input class="search" id="search" type="search" placeholder="جست‌وجو در منو..." aria-label="جست‌وجو در منو"></div>
+  <div class="menu-count"><span id="count">۳۴</span> محصول</div>
+  <div class="products" id="products"></div><div class="empty" id="empty">محصولی پیدا نشد.</div>
+ </div>
+</section>
+
+<section class="visit" id="visit"><div class="wrap"><div class="kicker">COME BY AND SAY HELLO</div><h2>یک فنجان تا حال خوب فاصله است.</h2><p>برای دیدن منو و انتخاب نوشیدنی موردعلاقه‌ات،<br>به وینتیج سر بزن.</p><a href="https://www.google.com/maps?q=35.778291,51.008403" target="_blank" rel="noopener">مسیریابی کافه　↗</a></div></section>
+</main>
+<footer class="footer"><div class="brand">VINTAGE</div><p>COFFEE · PEOPLE · MOMENTS</p><p>A LITTLE MORE TIME FOR YOURSELF.</p></footer>
+
+<div class="overlay" id="cartOverlay"></div><aside class="drawer" id="cartDrawer" aria-hidden="true"><div class="drawer-head"><h3>سبد خرید شما</h3><button class="close" id="cartClose">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="total"><span>مبلغ کل</span><span id="cartTotal">۰ تومان</span></div><button class="checkout" id="checkoutBtn">ثبت سفارش</button></div></aside>
+
+<div class="modal" id="checkoutModal"><form class="modal-box" id="checkoutForm"><h3>ثبت سفارش</h3><label>نام و نام خانوادگی<input name="customer" required></label><label>شماره تماس<input name="phone" inputmode="tel" required></label><label>توضیحات سفارش<textarea name="note" placeholder="اگر نکته‌ای هست بنویس..."></textarea></label><div class="modal-actions"><button class="pill dark" type="submit">ثبت سفارش</button><button class="pill" type="button" id="cancelCheckout">انصراف</button></div></form></div>
+
+<script>
+const DEFAULT_MENU=[
+["شیک‌ها","شیک شکلات",298,"shake-chocolate.jpg"],["شیک‌ها","شیک اورئو",287,"shake-oreo.jpg"],["شیک‌ها","شیک نوتلا",325,"shake-nutella.jpg"],["شیک‌ها","شیک پسته",390,"shake-pistachio.jpg"],
+["نوشیدنی‌های گرم","هات چاکلت",210,"hot-chocolate.jpg"],["نوشیدنی‌های گرم","وایت چاکلت",210,"white-hot-chocolate.jpg"],["نوشیدنی‌های گرم","شیر عسل",135,"honey-milk.jpg"],["نوشیدنی‌های گرم","هات فندق",280,"hazelnut-hot-chocolate.jpg"],
+["چایی","چای ماسالا",187,"masala-tea.jpg"],["چایی","چای کرک",187,"karak-tea.jpg"],["چایی","چای سیاه",100,"black-tea.jpg"],["چایی","دمنوش",150,"herbal-tea.jpg"],["چایی","چای زنجبیل",150,"ginger-tea.jpg"],
+["نوشیدنی‌های سرد","آیس موکا",218,"iced-mocha.jpg"],["نوشیدنی‌های سرد","آیس کارامل",218,"iced-caramel.jpg"],["نوشیدنی‌های سرد","آیس آمریکانو",145,"iced-americano.jpg"],["نوشیدنی‌های سرد","آیس موکاچینو",187,"iced-mochaccino.jpg"],["نوشیدنی‌های سرد","آیس چاکلت",187,"iced-chocolate.jpg"],["نوشیدنی‌های سرد","آیس لاته",198,"iced-latte.jpg"],["نوشیدنی‌های سرد","آفوگاتو",178,"affogato.jpg"],["نوشیدنی‌های سرد","جینجر",90,"ginger-drink.webp"],
+["قهوه‌های گرم","اسپرسو تک",80,"espresso-single.jpg"],["قهوه‌های گرم","اسپرسو دبل",100,"espresso-double.jpg"],["قهوه‌های گرم","کورتادو",148,"cortado.jpg"],["قهوه‌های گرم","آمریکانو",145,"americano.jpg"],["قهوه‌های گرم","کاپوچینو",198,"cappuccino.jpg"],["قهوه‌های گرم","لاته",198,"latte.jpg"],["قهوه‌های گرم","موکا",218,"mocha.jpg"],["قهوه‌های گرم","کارامل ماکیاتو",218,"caramel-macchiato.jpg"],
+["کیک و شیرینی","باقلوا",150,"baklava.jpg"],["کیک و شیرینی","کیک هویج و گردو",180,"carrot-walnut-cake.jpg"],["کیک و شیرینی","توتک",25,"tootak.jpg"],["کیک و شیرینی","کوکی",20,"cookies.jpg"],["اسنک‌ها","اسنک",150,"snack.webp"]
+].map(([category,name,price,photo])=>({category,name,price,photo}));
+const PRODUCT_DETAILS={
+"شیک شکلات":["شکلاتی و خوش‌طعم؛ انتخابی دلچسب برای لحظه‌های شیرین.",["gathering","calm"]],"شیک اورئو":["بافت خامه‌ای با طعم بیسکویتی محبوب؛ مناسب دورهمی.",["gathering"]],"شیک نوتلا":["غلیظ و فندقی با طعمی شیرین و ماندگار.",["gathering","calm"]],"شیک پسته":["عطری لطیف و طعمی خاص با حال‌وهوای مجلسی.",["gathering"]],
+"هات چاکلت":["شکلاتی، گرم و مخملی؛ همراهی دلچسب برای عصرهای آرام.",["calm","caffeinefree","gathering"]],"وایت چاکلت":["ملایم و خامه‌ای با شیرینی لطیف شکلات سفید.",["calm","caffeinefree","gathering"]],"شیر عسل":["گرم و لطیف با شیرینی طبیعی عسل.",["calm","caffeinefree"]],"هات فندق":["عطر فندق و بافتی نرم برای یک مکث شیرین.",["calm","gathering","caffeinefree"]],
+"چای ماسالا":["ادویه‌ای و معطر؛ انتخابی گرم برای گپ‌های دوستانه.",["gathering","calm","caffeinefree"]],"چای کرک":["چای شیری و ادویه‌ای با طعمی گرد و دلنشین.",["gathering","calm","caffeinefree"]],"چای سیاه":["طعم آشنای چای؛ همراه ساده‌ی گفت‌وگو و شیرینی.",["gathering","calm","caffeinefree"]],"دمنوش":["آرام و گیاهی؛ مناسب زمانی برای فاصله گرفتن از شلوغی.",["calm","caffeinefree"]],"چای زنجبیل":["گرم و کمی تند با عطر تازه زنجبیل.",["calm","caffeinefree"]],
+"آیس موکا":["ترکیب خنک قهوه و شکلات با طعمی متعادل.",["gathering"]],"آیس کارامل":["خنک و شیری با شیرینی لطیف کارامل.",["gathering"]],"آیس آمریکانو":["سبک، خنک و شفاف؛ انتخابی ساده برای روزهای پرکار.",["focus","gathering"]],"آیس موکاچینو":["قهوه و شکلات در ترکیبی خنک و نرم.",["gathering"]],"آیس چاکلت":["شکلاتی و خنک؛ بدون قهوه و مناسب دورهمی.",["gathering","caffeinefree"]],"آیس لاته":["ملایم و شیری با طعمی خنک و لطیف.",["gathering"]],"آفوگاتو":["بستنی و اسپرسو؛ تضاد دلنشین گرم و سرد.",["gathering"]],"جینجر":["تازه و زنجبیلی با حس خنکی و طعمی متفاوت.",["calm","caffeinefree"]],
+"اسپرسو تک":["کوتاه، قوی و خوش‌عطر؛ برای شروعی پرانرژی.",["focus"]],"اسپرسو دبل":["عمیق و پرقدرت با عطر ماندگار قهوه.",["focus"]],"کورتادو":["متعادل و جمع‌وجور؛ قهوه‌ای با لطافت شیر.",["focus"]],"آمریکانو":["شفاف و متعادل با عطر قهوه؛ مناسب تمرکز و کار.",["focus"]],"کاپوچینو":["فوم شیر لطیف روی قهوه‌ای خوش‌عطر و متعادل.",["gathering","calm"]],"لاته":["ملایم و شیری با ته‌مزه‌ای لطیف و دلنشین.",["gathering","calm"]],"موکا":["قهوه و شکلات با شیرینی متعادل و بافتی نرم.",["gathering"]],"کارامل ماکیاتو":["لایه‌های شیر لطیف، قهوه و عطر کارامل.",["gathering","calm"]],
+"باقلوا":["شیرینی لایه‌ای و خوش‌عطر؛ مناسب پذیرایی و دورهمی.",["gathering","snack"]],"کیک هویج و گردو":["کیکی لطیف با عطر دارچین و بافت گردویی.",["calm","gathering","snack"]],"توتک":["شیرینی کوچک و دوست‌داشتنی برای کنار چای.",["calm","snack"]],"کوکی":["بیرون کمی ترد و داخل نرم؛ همراه همیشگی قهوه.",["focus","snack","gathering"]],"اسنک":["یک میان‌وعده گرم و جمع‌وجور برای رفع گرسنگی.",["gathering","snack"]]
+};
+const MOOD_LABELS={focus:"برای تمرکز",gathering:"برای دورهمی",calm:"برای عصر آرام",caffeinefree:"بدون قهوه و کم‌کافئین",snack:"کنار میان‌وعده"};
+function enrichMenu(a){const rec={"اسپرسو تک":"focus","کاپوچینو":"gathering","شیر عسل":"calm","دمنوش":"caffeinefree","کوکی":"snack"};return a.map(x=>{const d=PRODUCT_DETAILS[x.name]||["انتخابی از منوی وینتیج برای لحظه‌های روزمره.",["gathering"]];return {...x,description:x.description||d[0],moods:Array.isArray(x.moods)&&x.moods.length?x.moods:d[1],recommendFor:x.recommendFor||rec[x.name]||""}})}
+const $=s=>document.querySelector(s), fa=n=>String(n).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function readMenu(){try{const a=JSON.parse(localStorage.getItem("vintageMenuItems")||"null");if(Array.isArray(a)&&a.length)return enrichMenu(a)}catch(e){}return enrichMenu(DEFAULT_MENU.map(x=>({...x})))}
+let items=readMenu(),active="all",activeMood="all",favoritesOnly=false,cart;
+try{cart=new Map(JSON.parse(localStorage.getItem("vintageCart")||"[]"))}catch(e){cart=new Map()}
+const photoPath=item=>item.imageData||("assets/products/"+(item.photo||""));
+function saveCart(){localStorage.setItem("vintageCart",JSON.stringify([...cart]))}
+function updateHero(){const msg=localStorage.getItem("vintageHeroMessage");if(msg)$("#heroMessage").textContent=msg;const img=localStorage.getItem("vintageHeroImage");if(img)$("#home").style.backgroundImage=`url("${img}")`;const st=localStorage.getItem("vintageStoryMessage");if(st)$("#storyMessage").textContent=st;const si=localStorage.getItem("vintageStoryImage");if(si)document.querySelector(".story-photo").style.backgroundImage=`url("${si}")`;const mt=localStorage.getItem("vintageMenuCardTitle");if(mt)$("#menuCardTitle").textContent=mt;const mi=localStorage.getItem("vintageMenuCardImage");if(mi){$("#heroMenuPhoto").src=mi;$("#heroMenuPhoto").style.display="block"}}
+function renderMenu(){items=readMenu();const favs=(()=>{try{return new Set(JSON.parse(localStorage.getItem("vintageFavorites")||"[]"))}catch(e){return new Set()}})();const term=$("#search").value.trim().toLocaleLowerCase("fa");const shown=items.filter(x=>(active==="all"||x.category===active)&&(activeMood==="all"||(x.moods||[]).includes(activeMood))&&(!favoritesOnly||favs.has(x.name))&&(`${x.name} ${x.category} ${x.description||""}`).toLocaleLowerCase("fa").includes(term));$("#products").innerHTML=shown.map(x=>`<article class="product"><img src="${photoPath(x)}" alt="${x.name}" loading="lazy" onerror="this.style.opacity='.2'"><div class="product-info"><div><div class="product-topline"><span class="product-name">${x.name}</span><button class="favorite-btn ${favs.has(x.name)?"active":""}" data-fav="${x.name}" aria-label="افزودن به علاقه‌مندی‌ها">${favs.has(x.name)?"♥":"♡"}</button></div><div class="product-category">${x.category}${x.recommendFor&&(activeMood==='all'||x.recommendFor===activeMood)?'<span class="recommend">پیشنهاد ما</span>':''}</div></div><div class="product-price">${x.price==null?"قیمت ثبت نشده":fa(x.price)+" <small>تومان</small>"}</div></div><p class="product-desc">${x.description||""}</p><div class="product-actions">${cart.has(x.name)?`<div class="qty"><button data-qty="${x.name}" data-delta="-1">−</button><span>${fa(cart.get(x.name))}</span><button data-qty="${x.name}" data-delta="1">+</button></div>`:`<button class="add-cart" data-add="${x.name}" aria-label="افزودن ${x.name}">+</button>`}</div></article>`).join("");$("#count").textContent=fa(shown.length);$("#empty").style.display=shown.length?"none":"block"}
+function renderCart(){let total=0,count=0;const rows=[];for(const [name,qty] of cart){const x=items.find(p=>p.name===name);if(!x)continue;count+=qty;total+=(Number(x.price)||0)*qty;rows.push(`<div class="cart-row"><img src="${photoPath(x)}" alt=""><div><b>${x.name}</b><small>${fa(x.price)} تومان</small><div class="qty"><button data-cart="${name}" data-delta="-1">−</button><span>${fa(qty)}</span><button data-cart="${name}" data-delta="1">+</button></div></div><div class="line-total">${fa(x.price*qty)} تومان</div></div>`)}$("#cartBadge").textContent=fa(count);$("#cartTotal").textContent=fa(total)+" تومان";$("#cartItems").innerHTML=rows.length?rows.join(""):'<div class="empty-cart">سبدت هنوز خالیه.<br>از منو محصولاتت رو اضافه کن.</div>'}
+function change(name,d){let q=(cart.get(name)||0)+d;if(q<=0)cart.delete(name);else cart.set(name,q);saveCart();renderMenu();renderCart()}
+$("#products").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),q=e.target.closest("[data-qty]");if(a)change(a.dataset.add,1);if(q)change(q.dataset.qty,Number(q.dataset.delta))});
+$("#cartItems").addEventListener("click",e=>{const b=e.target.closest("[data-cart]");if(b)change(b.dataset.cart,Number(b.dataset.delta))});
+$("#categoryButtons").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;active=b.dataset.filter;$("#categoryButtons").querySelectorAll(".category").forEach(x=>x.classList.toggle("active",x===b));renderMenu()});
+$("#moodSelect").addEventListener("change",e=>{activeMood=e.target.value;renderMenu()});
+$("#favoritesOnly").addEventListener("click",e=>{favoritesOnly=!favoritesOnly;e.currentTarget.classList.toggle("active",favoritesOnly);e.currentTarget.textContent=favoritesOnly?"♥ فقط علاقه‌مندی‌ها":"♡ علاقه‌مندی‌ها";renderMenu()});
+$("#products").addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(!f)return;let a=[];try{a=JSON.parse(localStorage.getItem("vintageFavorites")||"[]")}catch(e){}const n=f.dataset.fav;a=a.includes(n)?a.filter(x=>x!==n):[...a,n];localStorage.setItem("vintageFavorites",JSON.stringify(a));renderMenu()});
+$("#search").addEventListener("input",renderMenu);
+function openCart(){$("#cartDrawer").classList.add("open");$("#cartOverlay").classList.add("open");$("#cartDrawer").setAttribute("aria-hidden","false")}
+function closeCart(){$("#cartDrawer").classList.remove("open");$("#cartOverlay").classList.remove("open");$("#cartDrawer").setAttribute("aria-hidden","true")}
+$("#cartTrigger").onclick=openCart;$("#cartClose").onclick=closeCart;$("#cartOverlay").onclick=closeCart;document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();$("#checkoutModal").classList.remove("show")}});
+$("#checkoutBtn").onclick=()=>{if(!cart.size)return alert("سبد خرید خالی است.");$("#checkoutModal").classList.add("show")};$("#cancelCheckout").onclick=()=>$("#checkoutModal").classList.remove("show");
+$("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.target),orderItems=[...cart].map(([name,qty])=>{const x=items.find(p=>p.name===name);return{name,qty,price:Number(x?.price)||0}}),total=orderItems.reduce((s,x)=>s+x.price*x.qty,0);let orders=[];try{orders=JSON.parse(localStorage.getItem("vintageOrders")||"[]")}catch(e){}orders.push({customer:String(data.get("customer")).trim(),phone:String(data.get("phone")).trim(),note:String(data.get("note")||"").trim(),items:orderItems,total,date:new Date().toLocaleString("fa-IR"),status:"جدید"});localStorage.setItem("vintageOrders",JSON.stringify(orders));cart.clear();saveCart();renderMenu();renderCart();e.target.reset();$("#checkoutModal").classList.remove("show");closeCart();alert("سفارش در این مرورگر ثبت شد.")});
+$("#adminOpen").onclick=()=>location.href="/admin/";
+window.addEventListener("storage",e=>{if(["vintageMenuItems","vintageHeroMessage","vintageHeroImage","vintageStoryMessage","vintageStoryImage","vintageMenuCardTitle","vintageMenuCardImage"].includes(e.key)){updateHero();renderMenu();renderCart()}});
+updateHero();renderMenu();renderCart();
+</script>
+</body></html>
