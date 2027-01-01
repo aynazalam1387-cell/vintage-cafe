@@ -1,0 +1,30 @@
+name: Inspect VINTAGE archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-zip.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List archive contents
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import PurePosixPath
+
+          path = "VINTAGE-final-v2.zip"
+          with zipfile.ZipFile(path) as archive:
+              entries = archive.infolist()
+              print("ENTRY_COUNT:", len(entries))
+              for entry in entries[:250]:
+                  print(("DIR " if entry.is_dir() else "FILE") + " " + entry.filename)
+              roots = sorted({PurePosixPath(e.filename).parts[0] for e in entries if e.filename})
+              print("ROOT_ENTRIES:", roots)
+          PY
