@@ -259,7 +259,7 @@ function closeCart(){$("#cartDrawer").classList.remove("open");$("#cartOverlay")
 $("#cartTrigger").onclick=openCart;$("#cartClose").onclick=closeCart;$("#cartOverlay").onclick=closeCart;document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();$("#checkoutModal").classList.remove("show")}});
 $("#checkoutBtn").onclick=()=>{if(!cart.size)return alert("سبد خرید خالی است.");$("#checkoutModal").classList.add("show")};$("#cancelCheckout").onclick=()=>$("#checkoutModal").classList.remove("show");
 $("#checkoutForm").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.target),orderItems=[...cart].map(([name,qty])=>{const x=items.find(p=>p.name===name);return{name,qty,price:Number(x?.price)||0}}),total=orderItems.reduce((s,x)=>s+x.price*x.qty,0);let orders=[];try{orders=JSON.parse(localStorage.getItem("vintageOrders")||"[]")}catch(e){}orders.push({customer:String(data.get("customer")).trim(),phone:String(data.get("phone")).trim(),note:String(data.get("note")||"").trim(),items:orderItems,total,date:new Date().toLocaleString("fa-IR"),status:"جدید"});localStorage.setItem("vintageOrders",JSON.stringify(orders));cart.clear();saveCart();renderMenu();renderCart();e.target.reset();$("#checkoutModal").classList.remove("show");closeCart();alert("سفارش در این مرورگر ثبت شد.")});
-$("#adminOpen").onclick=()=>location.href="/admin/";
+$("#adminOpen").onclick=()=>location.href="admin/";
 window.addEventListener("storage",e=>{if(["vintageMenuItems","vintageHeroMessage","vintageHeroImage","vintageStoryMessage","vintageStoryImage","vintageMenuCardTitle","vintageMenuCardImage"].includes(e.key)){updateHero();renderMenu();renderCart()}});
 updateHero();renderMenu();renderCart();
 </script>
