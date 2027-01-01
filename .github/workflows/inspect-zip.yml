@@ -1,4 +1,4 @@
-name: Inspect VINTAGE archive
+name: Extract VINTAGE website files
 
 on:
   push:
@@ -6,25 +6,50 @@ on:
       - ".github/workflows/inspect-zip.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  inspect:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: List archive contents
+      - name: Extract website files to repository root
         run: |
           python - <<'PY'
+          from pathlib import Path, PurePosixPath
           import zipfile
-          from pathlib import PurePosixPath
 
-          path = "VINTAGE-final-v2.zip"
-          with zipfile.ZipFile(path) as archive:
-              entries = archive.infolist()
-              print("ENTRY_COUNT:", len(entries))
-              for entry in entries[:250]:
-                  print(("DIR " if entry.is_dir() else "FILE") + " " + entry.filename)
-              roots = sorted({PurePosixPath(e.filename).parts[0] for e in entries if e.filename})
-              print("ROOT_ENTRIES:", roots)
+          archive_path = Path("VINTAGE-final-v2.zip")
+          root = Path(".").resolve()
+
+          with zipfile.ZipFile(archive_path) as archive:
+              for member in archive.infolist():
+                  name = PurePosixPath(member.filename)
+                  if name.is_absolute() or ".." in name.parts:
+                      raise SystemExit(f"Unsafe archive path: {member.filename}")
+                  target = (root / Path(*name.parts)).resolve()
+                  if root not in target.parents and target != root:
+                      raise SystemExit(f"Unsafe archive path: {member.filename}")
+              archive.extractall(root)
+
+          if not Path("index.html").is_file():
+              raise SystemExit("index.html was not extracted to repository root")
+          if not Path("admin/index.html").is_file():
+              raise SystemExit("admin/index.html was not extracted")
+          if not Path("assets").is_dir():
+              raise SystemExit("assets directory was not extracted")
+
+          print("Extraction successful.")
+          print("Root files:", sorted(p.name for p in Path(".").iterdir() if p.name != ".git"))
           PY
+      - name: Commit extracted website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html admin assets README.txt
+          if git diff --cached --quiet; then
+            echo "No extracted website changes to commit."
+            exit 0
+          fi
+          git commit -m "Publish extracted VINTAGE website files"
+          git push
